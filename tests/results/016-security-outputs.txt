@@ -1,0 +1,34 @@
+http_firewall_name = "cloudops-tf-dev-allow-http"
+iap_ssh_firewall_name = "cloudops-tf-dev-allow-iap-ssh"
+network_id = "projects/cloudops-infrastructure-lab/global/networks/cloudops-tf-dev-vpc"
+network_name = "cloudops-tf-dev-vpc"
+network_self_link = "https://www.googleapis.com/compute/v1/projects/cloudops-infrastructure-lab/global/networks/cloudops-tf-dev-vpc"
+private_google_access = {
+  "private" = true
+  "web" = false
+}
+security_network_tags = {
+  "ssh" = tolist([
+    "iap-ssh",
+  ])
+  "web" = tolist([
+    "web-server",
+  ])
+}
+service_account_email = "cloudops-tf-dev-vm-sa@cloudops-infrastructure-lab.iam.gserviceaccount.com"
+service_account_roles = tolist([
+  "roles/logging.logWriter",
+  "roles/monitoring.metricWriter",
+])
+subnet_cidrs = {
+  "private" = "10.20.2.0/24"
+  "web" = "10.20.1.0/24"
+}
+subnet_ids = {
+  "private" = "projects/cloudops-infrastructure-lab/regions/us-central1/subnetworks/cloudops-tf-dev-subnet-private"
+  "web" = "projects/cloudops-infrastructure-lab/regions/us-central1/subnetworks/cloudops-tf-dev-subnet-web"
+}
+subnet_names = {
+  "private" = "cloudops-tf-dev-subnet-private"
+  "web" = "cloudops-tf-dev-subnet-web"
+}
