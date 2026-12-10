@@ -1,0 +1,61 @@
+#!/bin/bash
+
+set -Eeuo pipefail
+
+exec > >(tee -a /var/log/cloudops-bootstrap.log) 2>&1
+
+echo "[START] CloudOps bootstrap"
+
+export DEBIAN_FRONTEND=noninteractive
+
+echo "[STEP] Updating packages"
+
+apt-get update
+
+apt-get install -y \
+    nginx \
+    curl \
+    ca-certificates
+
+echo "[STEP] Deploying web application"
+
+mkdir -p /var/www/html
+
+printf '%s' '${html_base64}' | base64 -d \
+    > /var/www/html/index.html
+
+printf 'OK\n' > /var/www/html/health
+
+nginx -t
+
+systemctl enable nginx
+
+systemctl restart nginx
+
+echo "[STEP] Installing Google Cloud Ops Agent"
+
+if ! dpkg -s google-cloud-ops-agent >/dev/null 2>&1; then
+
+    curl -fsSL \
+      --retry 3 \
+      https://dl.google.com/cloudagents/add-google-cloud-ops-agent-repo.sh \
+      -o /tmp/install-ops-agent.sh
+
+    bash /tmp/install-ops-agent.sh --also-install
+
+fi
+
+systemctl enable --now google-cloud-ops-agent
+
+echo "[STEP] Validating services"
+
+systemctl is-active nginx
+
+systemctl is-active google-cloud-ops-agent
+
+curl --fail --silent http://localhost/health
+
+echo "[SUCCESS] CloudOps bootstrap completed"
+
+touch /var/log/cloudops-bootstrap-complete
+

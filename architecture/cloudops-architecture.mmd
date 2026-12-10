@@ -1,0 +1,53 @@
+flowchart TD
+
+    Engineer[Cloud Engineer] --> GitHub
+    Engineer --> Terraform
+
+    subgraph DevSecOps
+        GitHub --> Actions[GitHub Actions]
+        Actions --> Validate[Terraform Validate]
+        Actions --> Test[Terraform Test]
+        Actions --> TFLint
+        Actions --> Trivy
+        Validate --> Gate[Quality Gate]
+        Test --> Gate
+        TFLint --> Gate
+        Trivy --> Gate
+    end
+
+    Terraform --> GCS[Cloud Storage Remote State]
+
+    subgraph GoogleCloud[Google Cloud Platform]
+
+        subgraph Network[VPC Network]
+            Web[Web Subnet]
+            Private[Private Subnet]
+        end
+
+        subgraph Security
+            IAM[Service Account]
+            Firewall[Firewall Rules]
+            IAP[Identity-Aware Proxy]
+        end
+
+        subgraph Compute
+            VM[Compute Engine]
+            Nginx[Nginx Web Server]
+            Agent[Cloud Ops Agent]
+        end
+
+        Web --> VM
+        Firewall --> VM
+        IAM --> VM
+        IAP --> VM
+        VM --> Nginx
+        VM --> Agent
+
+        Agent --> Monitoring[Cloud Monitoring]
+        Agent --> Logging[Cloud Logging]
+
+    end
+
+    Terraform --> Network
+    Terraform --> Security
+    Terraform --> Compute

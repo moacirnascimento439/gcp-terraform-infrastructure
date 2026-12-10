@@ -1,7 +1,7 @@
 resource "google_compute_network" "vpc" {
   project = var.project_id
 
-  name = "${local.resource_prefix}-vpc"
+  name = "${var.resource_prefix}-vpc"
 
   description = "CloudOps Terraform custom VPC"
 
@@ -11,11 +11,11 @@ resource "google_compute_network" "vpc" {
 }
 
 resource "google_compute_subnetwork" "subnets" {
-  for_each = local.subnet_config
+  for_each = var.subnet_config
 
   project = var.project_id
 
-  name = "${local.resource_prefix}-subnet-${each.key}"
+  name = "${var.resource_prefix}-subnet-${each.key}"
 
   region = var.region
 

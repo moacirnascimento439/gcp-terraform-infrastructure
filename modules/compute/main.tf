@@ -1,7 +1,7 @@
 resource "google_compute_instance" "web" {
   project = var.project_id
 
-  name = "${local.resource_prefix}-vm-web-01"
+  name = "${var.resource_prefix}-vm-web-01"
 
   machine_type = var.machine_type
 
@@ -9,14 +9,8 @@ resource "google_compute_instance" "web" {
 
   description = "CloudOps Terraform web server"
 
-  tags = distinct(
-    concat(
-      var.web_network_tags,
-      var.ssh_network_tags
-    )
-  )
-
-  labels = local.common_labels
+  tags   = distinct(var.network_tags)
+  labels = var.labels
 
   boot_disk {
     auto_delete = true
@@ -29,7 +23,7 @@ resource "google_compute_instance" "web" {
   }
 
   network_interface {
-    subnetwork = google_compute_subnetwork.subnets["web"].id
+    subnetwork = var.subnetwork_id
 
     dynamic "access_config" {
       for_each = var.enable_external_ip ? [1] : []
@@ -39,7 +33,7 @@ resource "google_compute_instance" "web" {
   }
 
   service_account {
-    email = google_service_account.vm.email
+    email = var.service_account_email
 
     scopes = [
       "https://www.googleapis.com/auth/cloud-platform"
@@ -53,9 +47,7 @@ resource "google_compute_instance" "web" {
     startup-script = templatefile(
       "${path.module}/startup/bootstrap.sh.tftpl",
       {
-        html_base64 = filebase64(
-          "${path.module}/../../app/index.html"
-        )
+        html_base64 = var.html_base64
       }
     )
   }
@@ -73,10 +65,4 @@ resource "google_compute_instance" "web" {
   }
 
   deletion_protection = false
-
-  depends_on = [
-    google_project_iam_member.vm_roles,
-    google_compute_firewall.allow_http,
-    google_compute_firewall.allow_iap_ssh
-  ]
 }

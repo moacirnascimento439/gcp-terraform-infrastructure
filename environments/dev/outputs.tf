@@ -1,50 +1,75 @@
 output "network_name" {
-  description = "VPC network name"
-  value       = google_compute_network.vpc.name
+  value = module.network.network_name
 }
 
 output "network_id" {
-  description = "VPC resource identifier"
-  value       = google_compute_network.vpc.id
+  value = module.network.network_id
 }
 
 output "network_self_link" {
-  description = "VPC resource URL"
-  value       = google_compute_network.vpc.self_link
+  value = module.network.network_self_link
 }
 
 output "subnet_names" {
-  description = "Subnet names"
-
-  value = {
-    for key, subnet in google_compute_subnetwork.subnets :
-    key => subnet.name
-  }
-}
-
-output "subnet_cidrs" {
-  description = "Subnet CIDR ranges"
-
-  value = {
-    for key, subnet in google_compute_subnetwork.subnets :
-    key => subnet.ip_cidr_range
-  }
+  value = module.network.subnet_names
 }
 
 output "subnet_ids" {
-  description = "Subnet identifiers"
+  value = module.network.subnet_ids
+}
 
-  value = {
-    for key, subnet in google_compute_subnetwork.subnets :
-    key => subnet.id
-  }
+output "subnet_cidrs" {
+  value = module.network.subnet_cidrs
 }
 
 output "private_google_access" {
-  description = "Private Google Access status"
+  value = module.network.private_google_access
+}
 
-  value = {
-    for key, subnet in google_compute_subnetwork.subnets :
-    key => subnet.private_ip_google_access
-  }
+output "service_account_email" {
+  value = module.security.service_account_email
+}
+
+output "service_account_roles" {
+  value = module.security.service_account_roles
+}
+
+output "http_firewall_name" {
+  value = module.security.http_firewall_name
+}
+
+output "iap_ssh_firewall_name" {
+  value = module.security.iap_ssh_firewall_name
+}
+
+output "security_network_tags" {
+  value = module.security.network_tags
+}
+
+output "vm_name" {
+  value = module.compute.vm_name
+}
+
+output "vm_zone" {
+  value = module.compute.vm_zone
+}
+
+output "vm_machine_type" {
+  value = module.compute.vm_machine_type
+}
+
+output "vm_internal_ip" {
+  value = module.compute.vm_internal_ip
+}
+
+output "vm_external_ip" {
+  value = module.compute.vm_external_ip
+}
+
+output "application_url" {
+  value = module.compute.application_url
+}
+
+output "ssh_command" {
+  value = module.compute.ssh_command
 }

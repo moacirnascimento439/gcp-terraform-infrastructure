@@ -1,0 +1,138 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a26204-9a2d-70f4-9146-5e254428a91f",
+  "CreatedAt": "2026-12-10T22:13:18.509066391Z",
+  "ArtifactID": "sha256:e000b8015d5c62e83a19405ffce5e5784881788aa57716d5524214b5cd73a45c",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "Branch": "main",
+    "Commit": "8cb589a8f2a0e0f90556c3d70f2120514b6fdc22",
+    "CommitMsg": "feat: implement secure GCS remote state backend and migration",
+    "Author": "Moacir de Jesus Nascimento \u003cmoacirnascimento1999@gmail.com\u003e",
+    "Committer": "Moacir de Jesus Nascimento \u003cmoacirnascimento1999@gmail.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": ".",
+      "Class": "config",
+      "Type": "terraformplan-snapshot",
+      "MisconfSummary": {
+        "Successes": 22,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "../../modules/compute/main.tf",
+      "Class": "config",
+      "Type": "terraformplan-snapshot"
+    },
+    {
+      "Target": "../../modules/network/main.tf",
+      "Class": "config",
+      "Type": "terraformplan-snapshot"
+    },
+    {
+      "Target": "../../modules/security/main.tf",
+      "Class": "config",
+      "Type": "terraformplan-snapshot"
+    },
+    {
+      "Target": "bootstrap",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 19,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "bootstrap/main.tf",
+      "Class": "config",
+      "Type": "terraform"
+    },
+    {
+      "Target": "compute.tf",
+      "Class": "config",
+      "Type": "terraformplan-snapshot"
+    },
+    {
+      "Target": "environments/dev",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 21,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "firewall.tf",
+      "Class": "config",
+      "Type": "terraformplan-snapshot"
+    },
+    {
+      "Target": "labs/011-terraform-fundamentals",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 18,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "labs/012-environment-setup",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 18,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "labs/013-hcl-providers",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 18,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "labs/014-variables-outputs",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 18,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "main.tf",
+      "Class": "config",
+      "Type": "terraformplan-snapshot"
+    },
+    {
+      "Target": "modules/compute/main.tf",
+      "Class": "config",
+      "Type": "terraform"
+    },
+    {
+      "Target": "modules/network/main.tf",
+      "Class": "config",
+      "Type": "terraform"
+    },
+    {
+      "Target": "modules/security/main.tf",
+      "Class": "config",
+      "Type": "terraform"
+    },
+    {
+      "Target": "network.tf",
+      "Class": "config",
+      "Type": "terraformplan-snapshot"
+    }
+  ]
+}
