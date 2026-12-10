@@ -1,0 +1,12 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "data.google_compute_regions.primary" [label="data.google_compute_regions.primary"];
+  "data.google_compute_regions.secondary" [label="data.google_compute_regions.secondary"];
+  "data.google_project.current" [label="data.google_project.current"];
+  "terraform_data.compute" [label="terraform_data.compute"];
+  "terraform_data.network" [label="terraform_data.network"];
+  "terraform_data.subnets" [label="terraform_data.subnets"];
+  "terraform_data.compute" -> "terraform_data.subnets";
+  "terraform_data.subnets" -> "terraform_data.network";
+}

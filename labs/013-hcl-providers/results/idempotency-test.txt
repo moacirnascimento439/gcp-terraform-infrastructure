@@ -1,0 +1,16 @@
+terraform_data.network: Refreshing state... [id=756e904f-a71b-81cd-2672-b1b508cb2bc3]
+terraform_data.subnets["web"]: Refreshing state... [id=cdaa0cf2-a922-369b-a7f2-fe3bfe5d7b53]
+terraform_data.subnets["private"]: Refreshing state... [id=68aff3a4-20e0-c23c-c739-02bbf3b000d6]
+terraform_data.compute: Refreshing state... [id=840d8166-d6e7-c14e-0a1b-91d052044946]
+data.google_compute_regions.secondary: Reading...
+data.google_compute_regions.primary: Reading...
+data.google_project.current: Reading...
+data.google_project.current: Read complete after 0s [id=projects/cloudops-infrastructure-lab]
+data.google_compute_regions.primary: Read complete after 0s [id=projects/cloudops-infrastructure-lab]
+data.google_compute_regions.secondary: Read complete after 0s [id=projects/cloudops-infrastructure-lab]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Exit code: 0
