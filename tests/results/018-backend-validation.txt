@@ -1,0 +1,11 @@
+[PASS] Terraform configuration valid
+[PASS] Remote state bucket exists
+[PASS] Remote state object exists
+[FAIL] Terraform state accessible
+[FAIL] Infrastructure idempotency
+
+==============================
+Passed: 3
+Failed: 2
+Total:  5
+==============================
