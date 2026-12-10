@@ -1,0 +1,9 @@
+google_compute_network.vpc: Refreshing state... [id=projects/cloudops-infrastructure-lab/global/networks/cloudops-tf-dev-vpc]
+google_compute_subnetwork.subnets["private"]: Refreshing state... [id=projects/cloudops-infrastructure-lab/regions/us-central1/subnetworks/cloudops-tf-dev-subnet-private]
+google_compute_subnetwork.subnets["web"]: Refreshing state... [id=projects/cloudops-infrastructure-lab/regions/us-central1/subnetworks/cloudops-tf-dev-subnet-web]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Exit code: 0

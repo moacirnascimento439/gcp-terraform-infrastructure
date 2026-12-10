@@ -1,0 +1,19 @@
+network_id = "projects/cloudops-infrastructure-lab/global/networks/cloudops-tf-dev-vpc"
+network_name = "cloudops-tf-dev-vpc"
+network_self_link = "https://www.googleapis.com/compute/v1/projects/cloudops-infrastructure-lab/global/networks/cloudops-tf-dev-vpc"
+private_google_access = {
+  "private" = true
+  "web" = false
+}
+subnet_cidrs = {
+  "private" = "10.20.2.0/24"
+  "web" = "10.20.1.0/24"
+}
+subnet_ids = {
+  "private" = "projects/cloudops-infrastructure-lab/regions/us-central1/subnetworks/cloudops-tf-dev-subnet-private"
+  "web" = "projects/cloudops-infrastructure-lab/regions/us-central1/subnetworks/cloudops-tf-dev-subnet-web"
+}
+subnet_names = {
+  "private" = "cloudops-tf-dev-subnet-private"
+  "web" = "cloudops-tf-dev-subnet-web"
+}
