@@ -1,0 +1,19 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "google_compute_firewall.allow_http" [label="google_compute_firewall.allow_http"];
+  "google_compute_firewall.allow_iap_ssh" [label="google_compute_firewall.allow_iap_ssh"];
+  "google_compute_instance.web" [label="google_compute_instance.web"];
+  "google_compute_network.vpc" [label="google_compute_network.vpc"];
+  "google_compute_subnetwork.subnets" [label="google_compute_subnetwork.subnets"];
+  "google_project_iam_member.vm_roles" [label="google_project_iam_member.vm_roles"];
+  "google_service_account.vm" [label="google_service_account.vm"];
+  "google_compute_firewall.allow_http" -> "google_compute_network.vpc";
+  "google_compute_firewall.allow_iap_ssh" -> "google_compute_network.vpc";
+  "google_compute_instance.web" -> "google_compute_firewall.allow_http";
+  "google_compute_instance.web" -> "google_compute_firewall.allow_iap_ssh";
+  "google_compute_instance.web" -> "google_compute_subnetwork.subnets";
+  "google_compute_instance.web" -> "google_project_iam_member.vm_roles";
+  "google_compute_subnetwork.subnets" -> "google_compute_network.vpc";
+  "google_project_iam_member.vm_roles" -> "google_service_account.vm";
+}

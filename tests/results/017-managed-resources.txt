@@ -1,0 +1,9 @@
+google_compute_firewall.allow_http[0]
+google_compute_firewall.allow_iap_ssh
+google_compute_instance.web
+google_compute_network.vpc
+google_compute_subnetwork.subnets["private"]
+google_compute_subnetwork.subnets["web"]
+google_project_iam_member.vm_roles["roles/logging.logWriter"]
+google_project_iam_member.vm_roles["roles/monitoring.metricWriter"]
+google_service_account.vm

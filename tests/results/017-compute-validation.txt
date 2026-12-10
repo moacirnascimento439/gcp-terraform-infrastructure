@@ -1,0 +1,12 @@
+[PASS] Terraform configuration
+[PASS] Compute Engine instance exists
+[PASS] Application HTTP endpoint
+[PASS] Application health endpoint
+[PASS] CloudOps application content
+[PASS] Terraform infrastructure idempotency
+
+============================
+Passed: 6
+Failed: 0
+Total:  6
+============================
