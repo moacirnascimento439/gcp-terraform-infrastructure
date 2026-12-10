@@ -1,5 +1,7 @@
 # CloudOps Terraform Infrastructure
 
+[![CloudOps Terraform CI](https://github.com/moacirnascimento439/gcp-terraform-infrastructure/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/moacirnascimento439/gcp-terraform-infrastructure/actions/workflows/terraform-ci.yml)
+
 ![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?logo=googlecloud&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-844FBA?logo=terraform&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
